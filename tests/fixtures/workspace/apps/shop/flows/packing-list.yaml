@@ -1,0 +1,55 @@
+# Recorded routine. Edit in PlaywriteTester (Routines → Edit) or by hand.
+# Sample flow for the harder interactions: a hover-only menu, drag and drop,
+# a right-click menu and a file upload.
+id: packing-list
+name: Pack for the weekend
+steps:
+  - action: checkpoint
+    name: Browse a category from the hover menu
+  - action: goto
+    url: /
+  - action: hover
+    target: "getByRole('link', { name: 'Shop' })"
+  - action: click
+    target: "getByRole('menuitem', { name: 'Kitchen' })"
+  - action: expect
+    assert: url
+    value: /?category=kitchen
+  - action: expect
+    assert: visible
+    target: "getByText('2 products')"
+  - action: checkpoint
+    name: Drag items to Packed
+  - action: click
+    target: "getByRole('link', { name: 'Packing list' })"
+  - action: drag
+    target: "getByText('Tent', { exact: true })"
+    to: "getByRole('list', { name: 'Packed' })"
+  - action: expect
+    assert: text
+    target: "getByTestId('packed-count')"
+    value: "1"
+  - action: checkpoint
+    name: Remove an item with the right-click menu
+  - action: click
+    target: "getByText('Sleeping bag', { exact: true })"
+    button: right
+  - action: click
+    target: "getByRole('menuitem', { name: 'Remove' })"
+  - action: expect
+    assert: hidden
+    target: "getByText('Sleeping bag', { exact: true })"
+  - action: checkpoint
+    name: Import a list
+  - action: upload
+    target: "getByLabel('Import a list…')"
+    files:
+      - files/weekend-extras.txt
+  - action: expect
+    assert: text
+    target: 'getByText(/^Imported \d+ items?/)'
+    value: Imported 2 items from weekend-extras.txt
+  - action: expect
+    assert: text
+    target: "getByTestId('todo-count')"
+    value: "5"

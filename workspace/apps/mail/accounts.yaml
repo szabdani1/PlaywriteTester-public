@@ -1,0 +1,14 @@
+# The accounts routines sign in as, by typing their variables: {<id>.username},
+# {<id>.password}, {<id>.code} (a fresh 2FA code). Edit in PlaywriteTester (Project) or by hand.
+# Passwords and 2FA keys aren't here: they're secrets, encrypted in secrets.local.yaml
+# (account.<id>.password, account.<id>.totp).
+accounts:
+  - id: anna
+    name: Anna
+    username: anna@mail.test
+  - id: ben
+    name: Ben
+    username: ben@mail.test
+  - id: carol
+    name: Carol
+    username: carol@mail.test

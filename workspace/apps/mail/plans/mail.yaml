@@ -1,0 +1,12 @@
+# Test plan: routines run in order. Edit in PlaywriteTester (Test plans) or by hand.
+id: mail
+name: "Mail: send and receive"
+routines:
+  - flow/wrong-password
+  - flow/send-message
+  - flow/ben-reads-message
+devices:
+  - desktop-1440
+  - laptop-1280
+  - ipad-pro-11
+by: both

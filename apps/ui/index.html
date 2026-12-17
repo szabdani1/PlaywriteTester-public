@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0c0f14" />
+    <title>PlaywriteTester</title>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        const t = localStorage.getItem('pwt.theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+      } catch {}
+      // Sidebar: the user's choice, else icons only on narrow windows (see Sidebar.tsx).
+      try {
+        const s = localStorage.getItem('pwt.sidebar');
+        document.documentElement.dataset.sidebar = s === 'collapsed' || s === 'expanded' ? s : innerWidth <= 1200 ? 'collapsed' : 'expanded';
+      } catch {
+        document.documentElement.dataset.sidebar = innerWidth <= 1200 ? 'collapsed' : 'expanded';
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

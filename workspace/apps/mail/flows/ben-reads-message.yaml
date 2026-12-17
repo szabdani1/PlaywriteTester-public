@@ -1,0 +1,48 @@
+# Recorded routine. Edit in PlaywriteTester (Routines → Edit) or by hand.
+id: ben-reads-message
+name: Ben reads the message
+description: Ben signs in and opens Anna's message (in a queue after Anna sends it).
+sizes:
+  - desktop-1440
+  - pixel-7
+input: click
+inputs:
+  - name: Subject
+    value: Invoice {run}
+steps:
+  - action: checkpoint
+    name: Sign in as Ben
+  - action: goto
+    url: /login
+  - action: fill
+    target: getByLabel('Email')
+    value: "{ben.username}"
+  - action: fill
+    target: getByLabel('Password')
+    value: "{ben.password}"
+  - action: click
+    target: "getByRole('button', { name: 'Sign in' })"
+  - action: fill
+    target: getByLabel('Code')
+    value: "{ben.code}"
+  - action: click
+    target: "getByRole('button', { name: 'Verify' })"
+  - action: expect
+    assert: visible
+    target: "getByRole('heading', { name: 'Inbox' })"
+  - action: checkpoint
+    name: Find the message
+  - action: expect
+    assert: text
+    target: "getByRole('list', { name: 'Messages' })"
+    input: Subject
+  - action: click
+    target: "getByRole('list', { name: 'Messages' }).getByRole('link').first()"
+  - action: expect
+    assert: text
+    target: "getByRole('heading', { level: 1 })"
+    input: Subject
+  - action: expect
+    assert: text
+    target: locator('.body')
+    value: Hello Ben, the invoice is attached.

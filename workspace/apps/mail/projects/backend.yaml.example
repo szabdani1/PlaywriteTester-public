@@ -1,0 +1,52 @@
+# Example for a dockerized backend + a locally run frontend.
+# Rename to backend.yaml (files ending in .example are ignored) and adjust.
+id: backend
+name: Backend
+repo:
+  path: C:/path/to/backend-repo
+
+services:
+  - id: stack
+    name: API + DB (docker)
+    runner: compose
+    files: [docker-compose.yml]
+    # services: [api, db]      # subset; omit for all
+    build: true                # docker compose up --build
+    url: http://localhost:8080
+    healthcheck:
+      url: http://localhost:8080/health
+      timeoutSec: 180
+
+# Runs as its own compose stack (project pwt-backend-stack): its containers and
+# volumes don't mix with a stack you run yourself from the same files, unless
+# they pin container_name, host ports or shared folders. Containers left behind
+# (the app was closed without stopping, or crashed) are cleaned up on the next start.
+#
+# Hooks run in the repo folder with COMPOSE_PROJECT_NAME and COMPOSE_FILE set to
+# that stack, so a plain `docker compose exec` reaches it.
+hooks:
+  # Once, after the services are up (e.g. test data in a fresh database).
+  seed: docker compose exec -T api npm run seed
+  # Before routines that ask for fresh data (suites, checks, Run with reset).
+  reset: docker compose exec -T api npm run db:reset
+
+---
+# A second file, e.g. projects/frontend.yaml:
+#
+# id: frontend
+# name: Frontend
+# repo:
+#   path: C:/path/to/frontend-repo
+# services:
+#   - id: web
+#     runner: process
+#     command: npm run dev -- --port 5173 --strictPort
+#     dependsOn: [backend/stack]
+#     env:
+#       VITE_API_URL: http://localhost:8080
+#     install:
+#       command: npm ci
+#       inputs: [package-lock.json]
+#     url: http://localhost:5173
+#     healthcheck:
+#       url: http://localhost:5173

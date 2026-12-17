@@ -1,0 +1,107 @@
+# Recorded routine. Edit in PlaywriteTester (Routines → Edit) or by hand.
+id: send-message
+name: Anna sends Ben a message
+description: Signs in with a 2FA code, writes to Ben, sends; its variants try the sign-in and the sending going wrong.
+sizes:
+  - desktop-1440
+  - pixel-7
+input: click
+inputs:
+  - name: Subject
+    value: Invoice {run}
+variants:
+  - id: sign-in-unreachable
+    name: Sign-in server unreachable
+    changes:
+      - request: POST /api/login
+        respond: unreachable
+    expect:
+      - action: expect
+        assert: text
+        target: getByRole('alert')
+        value: Could not reach the server
+      - action: expect
+        assert: visible
+        target: "getByRole('heading', { name: 'Sign in' })"
+  - id: send-timeout
+    name: Sending times out
+    changes:
+      - request: POST /api/messages
+        respond: timeout
+        ms: 3000
+    expect:
+      - action: expect
+        assert: text
+        target: getByRole('alert')
+        value: "Couldn't send the message: Could not reach the server"
+      - action: expect
+        assert: visible
+        target: "getByRole('heading', { name: 'New message' })"
+  - id: send-session-expired
+    name: Session expired when sending
+    changes:
+      - request: POST /api/messages
+        respond:
+          status: 401
+          body:
+            error: Sign in first.
+    expect:
+      - action: expect
+        assert: text
+        target: getByRole('alert')
+        value: "Couldn't send the message: Sign in first."
+steps:
+  - action: checkpoint
+    name: Sign in as Anna
+  - action: goto
+    url: /login
+  - action: fill
+    target: getByLabel('Email')
+    value: "{anna.username}"
+  - action: fill
+    target: getByLabel('Password')
+    value: "{anna.password}"
+  - action: click
+    target: "getByRole('button', { name: 'Sign in' })"
+    calls:
+      - POST /api/login
+  - action: fill
+    target: getByLabel('Code')
+    value: "{anna.code}"
+  - action: click
+    target: "getByRole('button', { name: 'Verify' })"
+    calls:
+      - POST /api/login/code
+      - GET /api/me
+      - GET /api/messages
+  - action: expect
+    assert: visible
+    target: "getByRole('heading', { name: 'Inbox' })"
+  - action: checkpoint
+    name: Write the message
+  - action: goto
+    url: /compose
+  - action: fill
+    target: getByLabel('To')
+    value: "{ben.username}"
+  - action: fill
+    target: getByLabel('Subject')
+    input: Subject
+  - action: fill
+    target: getByLabel('Message')
+    value: Hello Ben, the invoice is attached.
+  - action: checkpoint
+    name: Send
+  - action: click
+    target: "getByRole('button', { name: 'Send' })"
+    calls:
+      - POST /api/messages
+      - GET /api/messages
+  - action: expect
+    assert: text
+    target: getByRole('status')
+    value: Message sent
+  - action: expect
+    assert: text
+    target: "getByRole('list', { name: 'Sent messages' })"
+    input: Subject

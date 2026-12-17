@@ -1,0 +1,34 @@
+# Recorded routine. Edit in PlaywriteTester (Routines → Edit) or by hand.
+# Sample flow: it clicks "Sign in" in the main menu. On phones that link is
+# behind the "Menu" button; the runner opens the menu automatically (auto-reveal).
+id: menu-sign-in
+name: Sign in from the menu
+steps:
+  - action: checkpoint
+    name: Open the shop
+  - action: goto
+    url: /
+  - action: click
+    target: "getByRole('link', { name: 'Sign in' })"
+  - action: checkpoint
+    name: Sign in
+  - action: fill
+    target: "getByRole('textbox', { name: 'Email' })"
+    value: demo@shop.test
+  - action: fill
+    target: "getByLabel('Password')"
+    # The value is in workspace/secrets.local.yaml (or PWT_SECRET_DEMO_PASSWORD), not here.
+    secret: demo-password
+  - action: check
+    target: "getByRole('checkbox', { name: 'Remember me' })"
+    checked: true
+  - action: click
+    target: "getByRole('button', { name: 'Sign in' })"
+  - action: checkpoint
+    name: Account page
+  - action: expect
+    assert: visible
+    target: "getByRole('heading', { name: 'Your account' })"
+  - action: expect
+    assert: url
+    value: /account

@@ -1,0 +1,6 @@
+# The test shop, started on this PC.
+id: demo
+name: Trailhead (test shop)
+projects:
+  demo-shop: "@working"
+entryUrl: http://localhost:5180

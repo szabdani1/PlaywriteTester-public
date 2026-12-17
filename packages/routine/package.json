@@ -1,0 +1,19 @@
+{
+  "name": "@pwt/routine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./flow": "./src/flow.ts",
+    "./reporter": "./src/reporter.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "@playwright/test": "1.64.0",
+    "@pwt/shared": "^0.1.0",
+    "yaml": "^2.9.1"
+  }
+}

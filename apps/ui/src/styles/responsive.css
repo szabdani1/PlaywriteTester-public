@@ -1,0 +1,156 @@
+/* Narrower desktop windows. Loaded last; everything here only tightens layouts. */
+
+/* Action cells and button groups never wrap or spill out of their row. */
+.cell-actions {
+  width: 1%;
+  white-space: nowrap;
+  text-align: right;
+}
+.table td,
+.table th {
+  overflow-wrap: anywhere;
+}
+.toolbar,
+.editor__bar,
+.topbar {
+  min-width: 0;
+}
+.toolbar {
+  flex-wrap: wrap;
+}
+.toolbar .urlbar {
+  flex: 1 1 220px;
+}
+.toolbar .select {
+  flex: 0 1 220px;
+  min-width: 0;
+}
+.editor__bar {
+  flex-wrap: wrap;
+}
+.editor-name {
+  flex: 1 1 200px;
+  width: auto;
+  max-width: 360px;
+  min-width: 140px;
+}
+
+/* ── Icon-only sidebar ──────────────────────────────────────────────────
+   data-sidebar="collapsed" on <html>: the user collapsed it (button at the
+   bottom of the sidebar), or, if they never chose, the window is ≤1200px wide
+   (see index.html and Sidebar.tsx). */
+:root[data-sidebar='collapsed'] {
+  --sidebar-w: 60px;
+}
+[data-sidebar='collapsed'] .brand {
+  justify-content: center;
+  padding: 0;
+}
+[data-sidebar='collapsed'] .brand__name {
+  display: none;
+}
+[data-sidebar='collapsed'] .nav {
+  padding: 8px 6px;
+}
+
+[data-sidebar='collapsed'] .nav__link {
+  justify-content: center;
+  gap: 0;
+  padding: 0;
+  font-size: 0;
+}
+[data-sidebar='collapsed'] .nav__link .badge {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  min-width: 8px;
+  height: 8px;
+  padding: 0;
+  font-size: 0;
+}
+[data-sidebar='collapsed'] .nav__link .badge.tone-neutral {
+  display: none;
+}
+[data-sidebar='collapsed'] .sidebar__foot {
+  padding: 8px 6px;
+}
+
+/* ── ≤1200px ────────────────────────────────────────────────────────────── */
+@media (max-width: 1200px) {
+  .page {
+    padding: 18px 18px 24px;
+  }
+  
+}
+
+/* ── ≤1000px: drop optional columns and labels ───────────────────────── */
+@media (max-width: 1000px) {
+  .col-optional {
+    display: none;
+  }
+  
+  .split {
+    grid-template-columns: 1fr;
+  }
+  .page-header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .console__head .select {
+    max-width: 150px;
+  }
+  .log-line {
+    grid-template-columns: 70px 110px minmax(0, 1fr);
+  }
+  .editor-id .input {
+    width: 130px;
+  }
+}
+
+/* ── ≤820px: the essentials only ─────────────────────────────────────── */
+@media (max-width: 820px) {
+  
+  .page {
+    padding: 14px 12px 20px;
+  }
+  .topbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+  .env-chip__meta {
+    display: none;
+  }
+  .conn__label {
+    display: none;
+  }
+  .log-line {
+    grid-template-columns: 0 90px minmax(0, 1fr);
+  }
+  .log-line__time {
+    visibility: hidden;
+  }
+  .editor-id {
+    display: none;
+  }
+}
+
+/* Grid/flex children may shrink below their content (long names, many tabs). */
+.split {
+  grid-template-columns: 300px minmax(0, 1fr);
+}
+.live {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.panel__head {
+  flex-wrap: wrap;
+}
+.panel__head > .row {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+@media (max-width: 1000px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

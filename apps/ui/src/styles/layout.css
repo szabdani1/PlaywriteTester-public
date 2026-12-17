@@ -1,0 +1,215 @@
+/* ── App shell ────────────────────────────────────────────────────────── */
+.shell {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+  grid-template-rows: var(--topbar-h) minmax(0, 1fr) auto;
+  height: 100vh;
+  overflow: hidden;
+  transition: grid-template-columns 0.15s var(--ease);
+}
+.shell__main {
+  grid-column: 2;
+  grid-row: 2;
+  overflow: auto;
+  min-height: 0;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────────────── */
+.sidebar {
+  grid-column: 1;
+  grid-row: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elev);
+  border-right: 1px solid var(--border);
+  min-height: 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: var(--topbar-h);
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.brand__mark {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.brand__name span {
+  color: var(--text-faint);
+  font-weight: 500;
+}
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 10px 8px;
+  overflow-y: auto;
+}
+
+.nav__link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.nav__link:hover {
+  background: var(--surface-2);
+  color: var(--text);
+  text-decoration: none;
+}
+.nav__link.active {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+.nav__link.active svg {
+  color: var(--accent-text);
+}
+.nav__link .badge {
+  margin-left: auto;
+  height: 17px;
+  padding: 0 6px;
+  font-size: 10px;
+}
+.sidebar__foot {
+  margin-top: auto;
+  padding: 8px;
+  border-top: 1px solid var(--border);
+}
+.sidebar__toggle {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* ── Top bar ──────────────────────────────────────────────────────────── */
+.topbar {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px 0 16px;
+  background: var(--bg-elev);
+  border-bottom: 1px solid var(--border);
+  min-width: 0;
+}
+
+.env-chip {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  min-width: 0;
+  color: var(--text);
+}
+.env-chip:hover {
+  border-color: var(--border-strong);
+  text-decoration: none;
+}
+
+.env-chip__meta {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
+.conn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+  padding: 0 6px;
+}
+
+/* ── Console ──────────────────────────────────────────────────────────── */
+.console {
+  grid-column: 2;
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border);
+  background: var(--bg-elev);
+  min-height: 0;
+}
+.console__resize {
+  height: 5px;
+  margin-top: -3px;
+  cursor: row-resize;
+  position: relative;
+  z-index: 2;
+}
+.console__resize:hover,
+.console__resize.dragging {
+  background: var(--accent);
+}
+.console__head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 6px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.console--collapsed .console__head {
+  border-bottom: 0;
+}
+.console__body {
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 4px 0;
+}
+.log-line {
+  display: grid;
+  grid-template-columns: 92px 150px minmax(0, 1fr);
+  gap: 10px;
+  padding: 0 12px;
+}
+.log-line:hover {
+  background: var(--surface);
+}
+.log-line__time {
+  color: var(--text-faint);
+}
+.log-line__src {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.log-line__text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.log-line--warn .log-line__text {
+  color: var(--warn);
+}
+.log-line--error {
+  background: var(--err-soft);
+}
+.log-line--error .log-line__text {
+  color: var(--err);
+}
+.log-line--debug .log-line__text {
+  color: var(--text-faint);
+}

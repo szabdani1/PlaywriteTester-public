@@ -1,0 +1,25 @@
+# A project = one repository + how to run its services.
+# Copy this file per real project (frontend, api, auth, ...).
+id: demo-mail
+name: Mailbox (demo email app)
+description: "Built-in sample email app (web + API in one process): sign-in with a 2FA code, inbox, sending messages."
+
+repo:
+  # Relative to this app's folder (workspace/apps/<app>/), or absolute.
+  path: ../../../examples/demo-mail
+
+services:
+  - id: web
+    name: Web + API
+    runner: process
+    command: node server.mjs
+    env:
+      PORT: "5190"
+    url: http://localhost:5190
+    healthcheck:
+      url: http://localhost:5190/health
+      timeoutSec: 20
+
+hooks:
+  # Brings the messages back to the start before a routine runs.
+  reset: node reset.mjs

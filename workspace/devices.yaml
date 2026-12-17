@@ -1,0 +1,31 @@
+# Device profiles for the live view and routines.
+# Use a Playwright preset name, or give the viewport yourself.
+devices:
+  - id: desktop-1920
+    name: Desktop 1920
+    viewport: { width: 1920, height: 1080 }
+  - id: desktop-1440
+    name: Desktop 1440
+    viewport: { width: 1440, height: 900 }
+  - id: laptop-1280
+    name: Laptop 1280
+    viewport: { width: 1280, height: 800 }
+  - id: ipad-pro-11
+    name: iPad Pro 11
+    preset: iPad Pro 11
+  - id: ipad-mini
+    name: iPad Mini
+    preset: iPad Mini
+  - id: pixel-7
+    name: Pixel 7
+    preset: Pixel 7
+  - id: iphone-15
+    name: iPhone 15
+    preset: iPhone 15
+  - id: iphone-se
+    name: iPhone SE (small)
+    preset: iPhone SE
+  # An Android emulator: Chrome on Android, tapped and typed into for real (the Android tab).
+  - id: pixel-8
+    name: Pixel 8 · Android 15
+    android: { profile: pixel_8, version: 15 }

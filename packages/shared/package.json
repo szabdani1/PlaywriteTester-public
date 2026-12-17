@@ -1,0 +1,26 @@
+{
+  "name": "@pwt/shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./instrument": "./src/instrument/index.ts",
+    "./locator": "./src/instrument/locator.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "axe-core": "^4.14.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "playwright-core": "*"
+  },
+  "peerDependenciesMeta": {
+    "playwright-core": {
+      "optional": true
+    }
+  }
+}

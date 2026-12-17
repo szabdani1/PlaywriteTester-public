@@ -1,0 +1,23 @@
+# The test shop (tests/fixtures/shop): what the recorder must handle.
+id: demo-shop
+name: Trailhead (test shop)
+
+repo:
+  # The harness makes it absolute.
+  path: ../shop
+
+services:
+  - id: web
+    name: Web + API
+    runner: process
+    command: node server.mjs
+    env:
+      PORT: "5180"
+    url: http://localhost:5180
+    healthcheck:
+      url: http://localhost:5180/health
+      timeoutSec: 20
+
+hooks:
+  # Brings data back to its known baseline before a routine runs.
+  reset: node reset.mjs

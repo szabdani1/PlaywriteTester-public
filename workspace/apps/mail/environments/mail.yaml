@@ -1,0 +1,10 @@
+# The demo: the Mailbox email app, started on this PC. Its users:
+#   anna@mail.test / anna-pass-1, 2FA key JBSWY3DPEHPK3PXP
+#   ben@mail.test / ben-pass-1, 2FA key KRSXG5CTMVRXEZLU
+#   carol@mail.test / carol-pass-1 (no 2FA)
+id: mail
+name: Mailbox demo (local)
+description: "The built-in demo email app: sign-in with a 2FA code, inbox, sending messages."
+projects:
+  demo-mail: "@working"
+entryUrl: http://localhost:5190

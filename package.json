@@ -1,0 +1,32 @@
+{
+  "name": "playwrite-tester",
+  "version": "0.11.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n core,ui -c magenta,cyan \"npm run dev -w @pwt/core\" \"npm run dev -w @pwt/ui\"",
+    "build": "npm run build -w @pwt/ui",
+    "start": "npm run start -w @pwt/core",
+    "typecheck": "npm run typecheck --workspaces --if-present && tsc --noEmit -p tests",
+    "browsers": "npm exec -w @pwt/core -- playwright install chromium",
+    "test": "node scripts/check-code.mjs && node --import tsx --test \"packages/*/test/*.test.ts\"",
+    "check": "node scripts/check-code.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "test:all": "npm test && npm run test:e2e",
+    "test:load": "node --import tsx tests/load/queue-load.ts",
+    "release": "node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "concurrently": "^10.0.6",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trailhead</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">⛰ Trailhead</a>
+      <nav id="site-nav" class="site-nav" aria-label="Main">
+        <!-- Desktop: categories open on hover (no click needed). Phones: listed inline in the menu. -->
+        <div class="nav-menu">
+          <a href="/" class="nav-menu__trigger">Shop</a>
+          <div class="nav-menu__panel">
+            <ul class="nav-menu__list" role="menu" aria-label="Categories">
+              <li role="none"><a role="menuitem" href="/?category=footwear">Footwear</a></li>
+              <li role="none"><a role="menuitem" href="/?category=bags">Bags</a></li>
+              <li role="none"><a role="menuitem" href="/?category=kitchen">Kitchen</a></li>
+              <li role="none"><a role="menuitem" href="/?category=clothing">Clothing</a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="/packing">Packing list</a>
+        <a href="/login" id="account-link">Sign in</a>
+      </nav>
+      <a href="/cart" class="cart-link" id="cart-link" data-testid="cart-link" aria-label="Cart, 0 items">
+        Cart <span id="cart-count" class="count">0</span>
+      </a>
+      <button type="button" class="menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span>
+      </button>
+    </header>
+    <main id="app" class="page"></main>
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>
